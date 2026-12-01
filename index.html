@@ -130,6 +130,9 @@
   .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; }
   .stat-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--brown-dark); }
   .stat-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .progress { height: 8px; background: var(--pill); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #E5B887, #6C4A2E); border-radius: 999px; }
+  .note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
   .panel { display: none; }
   .panel.active { display: block; animation: fadeIn 0.16s ease; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -158,15 +161,15 @@
 
   <div id="tab-map" class="panel active">
     <div class="card">
-      <div class="pill-tag">👑 종필 비서실 본부</div>
-      <h2>대표님, 5개 파트가 가동 중이에요</h2>
-      <p>방이나 캐릭터를 눌러 보세요. 파트별 최근 작업과 다음 일정을 바로 볼 수 있어요.</p>
+      <div class="pill-tag">👑 종필 비서실 본부 · 12/1 22:15</div>
+      <h2>대표님, 첫 수익이 터졌어요 🎉</h2>
+      <p>네이버 쇼핑 커넥트 11월 실적 — 클릭 30회 · 판매 1건 · 매출 13.7만 원 · 예상 수익 <b>11,000원</b>이에요. 방이나 캐릭터를 눌러 파트별 최근 작업과 다음 일정을 확인하세요.</p>
     </div>
 
     <div class="chips">
-      <div class="chip">✨ 2026-11-30 기준</div>
+      <div class="chip">✨ 2026-12-01 22:15 기준</div>
+      <div class="chip">💰 첫 수익 11,000원</div>
       <div class="chip">🟢 5개 파트 가동</div>
-      <div class="chip">👥 종필필필 외 4팀</div>
     </div>
 
     <div class="card" style="padding:12px;">
@@ -190,6 +193,26 @@
         <ul id="detail-list" class="detail-list"></ul>
       </div>
     </div>
+
+    <div class="card">
+      <div class="pill-tag">💰 첫 수익 · 2026.11.01~11.30</div>
+      <h2>쇼핑 커넥트 예상 수익 11,000원</h2>
+      <p>클릭 30회 · 판매 1건 · 매출 13.7만 원 · 전환율 3.3%</p>
+      <div class="stat-grid" style="margin:12px 0 0;">
+        <div class="stat-card" style="background:#FFFDF9;">
+          <div class="stat-label">11월 수익 합계</div>
+          <div class="stat-val">18,539원</div>
+          <div class="stat-sub">예상 수익 11,000 + 적립 7,539</div>
+        </div>
+        <div class="stat-card" style="background:#FFFDF9;">
+          <div class="stat-label">월 30만 원 목표</div>
+          <div class="stat-val">6.2%</div>
+          <div class="stat-sub">정산 전 예상치 포함</div>
+        </div>
+      </div>
+      <div class="progress"><span style="width:6.2%"></span></div>
+      <p class="note">쇼핑 커넥트는 정산 전 예상 수익이고, 7,539원은 네이버페이·패널나우 적립 잔액(11/28~29) 기준이에요.</p>
+    </div>
   </div>
 
   <div id="tab-meeting" class="panel">
@@ -200,17 +223,27 @@
     </div>
     <div class="card">
       <div class="row-head">
-        <div class="row-title">⏰ 오늘(11/30) 마감 4건</div>
-        <span class="amber-badge">D-DAY</span>
+        <div class="row-title">🎁 다가오는 당첨 발표 9건</div>
+        <span class="amber-badge">12/2~12/4</span>
       </div>
-      <p>신한카드 11월 캐시백 · 현대카드×삼성화재 7,000P · 네이버 클립 크리에이터 지원 · 세시간전 12월 챌린지</p>
+      <p><b>12/2(수)</b> 스타일씨 베베린 아기 세탁세제(유튜브 Shorts) · 디너의여왕 만화쉔·탯줄도장<br>
+      <b>12/3(목)</b> 디너의여왕 유정란·모이텐 · 스타일씨 아이백 I100(클립) · 레뷰 피에르파올리<br>
+      <b>12/4(금)</b> 레뷰 아이배냇 아이오감 · 멘토리 토리박스</p>
+      <p style="margin-top:8px;">그 뒤로 12/6 비타민마을 K2+D3 · 12/15 멘토리 베이비워터 <span style="color:var(--brown); font-weight:700;">(오늘 신청)</span></p>
     </div>
     <div class="card">
       <div class="row-head">
-        <div class="row-title">✍️ 네이버 블로그 임시저장 4편</div>
+        <div class="row-title">🗣️ 엠브레인 영유아 좌담회 마감</div>
+        <span class="amber-badge">12/3 · D-2</span>
+      </div>
+      <p>4개월 아기 어머니 대상 온라인 좌담회(참여비 10만 원 + 소개비 1만 원)예요. 아내분 참여 여부만 정해지면 신청 링크를 정리해 드릴게요.</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">✍️ 네이버 블로그 임시저장 3건</div>
         <span class="amber-badge">발행 대기</span>
       </div>
-      <p>신세계 멤버스바 더 블랙(사진 8장 완료) · 영유아 검진 2차 · 출산가구 전기요금 30% · 어린이 예방접종 4대</p>
+      <p>오늘 저장한 <b>하기스 맥스드라이 3단계 단가 비교</b> — 사진 6장이 업로드 오류로 빠져 있고 같은 글이 2건 저장돼 있어요. 나머지 1건은 11/29 '제목 없음' 초안입니다.</p>
     </div>
     <div class="card">
       <div class="row-head">
@@ -230,97 +263,140 @@
 
   <div id="tab-work" class="panel">
     <div class="card">
-      <div class="pill-tag">📋 작업실 · 자동 가동 스케줄</div>
-      <h2>정기적으로 돌아가는 루틴</h2>
-      <p>종필님이 따로 챙기지 않으셔도 정해진 시각에 맞춰 자동으로 준비해요.</p>
+      <div class="pill-tag">📋 작업실 · 12/1 개편 반영</div>
+      <h2>지금 돌아가는 11개 루틴</h2>
+      <p>종필님이 따로 챙기지 않으셔도 정해진 시각에 맞춰 자동으로 준비해요. 12월 1일부터 영상 렌더링 중심에서 <b>실물 15초 촬영·소통 중심</b>으로 바뀌었어요.</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">🛍️ 데일리 클립 15초 촬영·업로드 팩</div>
+        <span class="time-badge">매일 19:30</span>
+      </div>
+      <p>실물 3컷 촬영 가이드 + 2줄 컬러 제목 + 자막·태그. #오늘클립챌린지·네이버 쇼핑커넥트 중심, 직전 클립 조회·댓글 모니터링 포함 (쿠팡 링크는 클립에서 제외)</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">📸 아침 고품질 블로그 초안 1건</div>
+        <span class="time-badge">매일 09:00</span>
+      </div>
+      <p>크리에이터 어드바이저 핫 키워드 → 2단계 압축 확인 → 임시저장까지. 양산 금지, 하루 1편 완성도 집중 (발행은 종필님 확인 후)</p>
     </div>
     <div class="card">
       <div class="row-head">
         <div class="row-title">🧵 스레드 데일리 포스팅 초안</div>
-        <span class="time-badge">매일 08:00 · 20:30</span>
+        <span class="time-badge">매일 12:30</span>
       </div>
-      <p>아침(빠른 육퇴템 쿠팡파트너스) · 저녁(실사용 육아/생활 팁) 초안 제안</p>
-    </div>
-    <div class="card">
-      <div class="row-head">
-        <div class="row-title">📸 대형 인스타 블로그 초안 3건</div>
-        <span class="time-badge">매일 09:00</span>
-      </div>
-      <p>@hyorin_papa2 등 대형 육아·살림 계정 8곳에서 매일 3건 발굴 + 팩트체크 + 임시저장</p>
-    </div>
-    <div class="card">
-      <div class="row-head">
-        <div class="row-title">🛍️ 데일리 쇼핑 쇼츠 3건 제작</div>
-        <span class="time-badge">매일 09:30·13:30·19:30</span>
-      </div>
-      <p>공식 영상·움짤 최우선 + 25초 내외(6~8컷 집중·중복 금지) + M1(1.20x) + 끝음절 검수</p>
-    </div>
-    <div class="card">
-      <div class="row-head">
-        <div class="row-title">🪙 매일 출석체크·클릭 적립</div>
-        <span class="time-badge">매일 10:30</span>
-      </div>
-      <p>패널나우 출석체크·퀵폴 + 네이버페이 클릭 적립 점검</p>
-    </div>
-    <div class="card">
-      <div class="row-head">
-        <div class="row-title">💬 스레드 육아 소통 댓글 (일 30건)</div>
-        <span class="time-badge">매일 08:30·12:30·21:00</span>
-      </div>
-      <p>팔로워 5,000명 목표 · 선 하트/리포스트 후 진정성 있는 댓글 10건씩(하루 30건) + 답방 요청</p>
+      <p>외부 링크 없는 성장형(질문형·정보/결산형) 글 1편 제안 — 15:00 스하리 글과 합쳐 하루 2편 운영</p>
     </div>
     <div class="card">
       <div class="row-head">
         <div class="row-title">🤝 스레드 스하리·소통글 루틴</div>
         <span class="time-badge">매일 15:00</span>
       </div>
-      <p>스하리·리포스트 소통 글귀 포스팅 및 맞팔·답방 댓글 관리</p>
+      <p>스하리·리포스트 품앗이 글 3~6줄 + 선소통 15건. 답방·맞소통 요청 문구로 팔로워 유입</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">💬 스레드 육아 소통 댓글 챙기기</div>
+        <span class="time-badge">매일 08:30·21:00</span>
+      </div>
+      <p>회차당 15건 소통 댓글 + 내 글 대댓글 먼저 챙기기 (15:00 15건까지 하루 총 45건)</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">🎨 데일리 인스타툰·릴스 제작</div>
+        <span class="time-badge">월·수·금·일 18:30</span>
+      </div>
+      <p>육아·경력직·주말부부 공감 웹툰 8~10컷 + 9:16 릴스. 인스타(@jppj1026)·유튜브(@jpppp-jp)는 웹툰 전용</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">🎁 당첨 발표 확인</div>
+        <span class="time-badge">12/2~12/15</span>
+      </div>
+      <p>레뷰·스타일씨·디너의여왕·멘토리 발표일에 맞춰 확인 — 대기 11건</p>
     </div>
     <div class="card">
       <div class="row-head">
         <div class="row-title">💳 카드·페이·LG U+ 혜택 점검</div>
         <span class="time-badge">매주 화·금 10:00</span>
       </div>
-      <p>신한·현대카드 이벤트, LG U+ VVIP콕·유플투쁠, 체험단 신규 공고 확인</p>
+      <p>신한·현대카드 이벤트, LG U+ VVIP콕·유플투쁠, 체험단·퀴즈 신규 공고 확인</p>
     </div>
     <div class="card">
       <div class="row-head">
         <div class="row-title">📊 주간 부업 수익 리포트</div>
         <span class="time-badge">매주 월 09:00</span>
       </div>
-      <p>구글 시트 「부업·체험단 수익 관리표」 기준 주간 정산 보고</p>
+      <p>쇼핑 커넥트·쿠팡 파트너스 주간 실적 + 블로그 유입 키워드 + 클립 주간 성적</p>
     </div>
     <div class="card">
       <div class="row-head">
         <div class="row-title">💡 주간 수익화·SNS 성장 기획안</div>
         <span class="time-badge">매주 월 09:15</span>
       </div>
-      <p>월 30만 원 목표 · 고수익/대형 계정 레퍼런스 벤치마킹 + SNS 활성화 기획안</p>
+      <p>월 30만 원 목표 · 고수익 계정 벤치마킹 + 이번 주 바로 적용할 수익화 기획안</p>
+    </div>
+    <div class="card">
+      <div class="row-head">
+        <div class="row-title">✍️ 블로그 B순위 순차 최적화</div>
+        <span class="time-badge">12/2 · 12/4 11:00</span>
+      </div>
+      <p>기존 글 7편 SEO 순차 정비 — 1차 2편 완료, 3차는 12/2 예정</p>
+    </div>
+    <div class="card" style="opacity:0.72;">
+      <div class="row-head">
+        <div class="row-title">⏸️ 중단·통합된 루틴</div>
+        <span class="amber-badge">일시정지</span>
+      </div>
+      <p><b>✍️ 블로그 주 5회 초안</b>(월·수·금 09:30) → 📸 아침 고품질 블로그 초안 1건으로 통합 · <b>🪙 매일 출석체크·클릭 적립</b>(매일 10:30) 일시정지</p>
     </div>
   </div>
 
   <div id="tab-stats" class="panel">
     <div class="stat-grid">
       <div class="stat-card">
-        <div class="stat-label">블로그 발행 / 초안</div>
-        <div class="stat-val">19편 / 4건</div>
-        <div class="stat-sub">ljp500 · 폴레드 공개 · 멤버스바 저장</div>
+        <div class="stat-label">첫 수익 (11월)</div>
+        <div class="stat-val">11,000원</div>
+        <div class="stat-sub">쇼핑 커넥트 예상 · 클릭 30·판매 1</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">체험단 · 좌담회</div>
-        <div class="stat-val">13건 대기</div>
-        <div class="stat-sub">레뷰·디너·스타일씨·멘토리</div>
+        <div class="stat-label">월 30만 원 목표</div>
+        <div class="stat-val">6.2%</div>
+        <div class="stat-sub">18,539원 / 300,000원</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">릴스 · 쇼츠 · 스레드</div>
-        <div class="stat-val">3편 완성</div>
-        <div class="stat-sub">보아르·폴레드 업로드 · 멤버스바 24.2초</div>
+        <div class="stat-label">스레드 팔로워</div>
+        <div class="stat-val">64명</div>
+        <div class="stat-sub">5,000명 목표 · 30일 조회 21,536</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">패널나우 · 적립</div>
-        <div class="stat-val">62P</div>
-        <div class="stat-sub">출석 +6P 완료 · 일 3회 스레드 가동</div>
+        <div class="stat-label">블로그 공개글 / 임시저장</div>
+        <div class="stat-val">28편 / 3건</div>
+        <div class="stat-sub">ljp500 · 하기스 초안 저장</div>
       </div>
+    </div>
+    <div class="card">
+      <div class="pill-tag">💰 첫 수익 내역 · 2026.11.01~11.30</div>
+      <div class="detail-list" style="list-style:none; padding-left:0; font-size:13.5px;">
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>클릭 수</span><b>30회</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>상품주문 · 판매</span><b>1건 / 1개</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>판매 금액</span><b>13.7만 원</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>예상 수익</span><b>11,000원</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>전환율</span><b>3.3%</b></div>
+      </div>
+      <div class="progress"><span style="width:6.2%"></span></div>
+      <p class="note">11월 합계 18,539원 = 쇼핑 커넥트 예상 수익 11,000원 + 네이버페이·패널나우 적립 7,539원(11/28~29 잔액 기준). 정산이 끝나면 실제 입금액으로 바꿔 기록할게요.</p>
+    </div>
+    <div class="card">
+      <div class="pill-tag">🧵 스레드 @jppj1026</div>
+      <div class="detail-list" style="list-style:none; padding-left:0; font-size:13.5px;">
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>팔로워</span><b>64명 (하루 +16)</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>최근 30일 조회수</span><b>21,536회</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>조회한 사람 · 반응</span><b>17,884명 · 403</b></div>
+        <div style="display:flex; justify-content:space-between; padding:4px 0;"><span>반하리 답방</span><b>23곳 전부 완료</b></div>
+      </div>
+      <p class="note">오늘 15:00 스하리 글 지표: 좋아요 15 · 답글 27 · 리포스트 13 · 프로필 방문 29 · 팔로우 12</p>
     </div>
     <div class="card">
       <div class="row-head">
@@ -331,10 +407,10 @@
     </div>
     <div class="card">
       <div class="row-head">
-        <div class="row-title">✅ 최근 완료한 주요 일</div>
-        <span class="time-badge">11/29~30</span>
+        <div class="row-title">✅ 오늘(12/1) 완료한 일</div>
+        <span class="time-badge">12/1</span>
       </div>
-      <p>종필 비서실 웹 오픈 · 보아르/폴레드 4개 SNS 업로드 완료 · 신세계 멤버스바 블로그 임시저장(사진 8장) & 24.2초 릴스 완성 · 스레드 소통 일 30건·스하리 루틴 신설</p>
+      <p>체험단 4건 신청(퍼기·아띠래빗·비타민마을·멘토리) · 레뷰 맥시코시 미선정 확인 · 본베베 매트 13.4초 클립 업로드 · 스레드 12:30·15:00 글 게시 + 소통 45건 · 반하리 답방 23곳 완료 · 하기스 블로그 초안 임시저장</p>
     </div>
   </div>
 
@@ -350,11 +426,15 @@
     </div>
     <div class="card">
       <div class="row-title">2. AI 티 빼기 & 영상 규격</div>
-      <p>블로그는 짧은 문단의 솔직한 아빠 육아 톤, 영상은 Supertonic M1(1.20x) · 25초 내외(6~8컷 집중, 중복 금지) · 공식 영상/움짤 최우선 · 끝음절 검수.</p>
+      <p>블로그는 짧은 문단의 솔직한 아빠 육아 톤. 수익 리뷰는 구매 계기→후보 비교→실구매가·팁→아쉬운 점 순서. 클립은 직접 찍은 <b>실물 15초 3컷</b>(AI 렌더링·TTS 없음), 인스타툰·릴스는 9:16 8~10컷에 BGM 없이 내레이션만.</p>
     </div>
     <div class="card">
       <div class="row-title">3. 권한 선 지키기</div>
-      <p>조사·초안·임시저장·영상 렌더링은 알아서, 발행·결제·전화·삭제는 반드시 확인 후 실행합니다.</p>
+      <p>조사·초안·임시저장·촬영 가이드는 알아서, 발행·결제·전화·삭제는 반드시 확인 후 실행합니다.</p>
+    </div>
+    <div class="card">
+      <div class="row-title">4. 수익 목표</div>
+      <p>월 30만 원 — 쇼핑 커넥트·쿠팡 파트너스·체험단·설문 적립. 11월은 쇼핑 커넥트 예상 1.1만 원 포함 18,539원(6.2%)으로 첫 수익을 냈고, 12월은 클립 챌린지·정산 수익으로 이어갑니다.</p>
     </div>
   </div>
 </div>
@@ -364,55 +444,56 @@ const PARTS = {
   hq: {
     title: "🎯 지휘실 · 종필필필 본부",
     items: [
-      "전체 5개 파트 실시간 조율 중 (2026-11-30 기준)",
-      "오늘(11/30) 마감 4건: 신한/현대카드·클립 크리에이터·세시간전 챌린지",
-      "최근 완료: 보아르·폴레드 4개 SNS 업로드, 신세계 멤버스바 블로그/릴스"
+      "전체 5개 파트 실시간 조율 중 (2026-12-01 22:15 기준)",
+      "첫 수익: 쇼핑 커넥트 11월 예상 수익 11,000원 (클릭 30·판매 1·매출 13.7만 원·전환 3.3%)",
+      "11월 수익 합계 18,539원 = 예상 수익 11,000 + 적립 7,539 → 월 30만 원 목표의 6.2%",
+      "오늘 완료: 체험단 4건 신청 · 본베베 13.4초 클립 업로드 · 스레드 소통 45건"
     ]
   },
   meeting: {
-    title: "🏛️ 대회의실 · 확인 대기 4건",
+    title: "🏛️ 대회의실 · 확인 대기 3건",
     items: [
-      "오늘(11/30) 마감: 클립 크리에이터 지원·신한/현대카드·세시간전 챌린지",
-      "블로그 임시저장 4편 (신세계 멤버스바·영유아검진·전기요금·예방접종)",
-      "인스타·유튜브·네이버 금고 비밀번호 갱신 시 자동 업로드 가능"
+      "12/2~12/4 당첨 발표 9건 (스타일씨·디너의여왕·레뷰·멘토리) + 12/6·12/15 2건",
+      "12/3 엠브레인 파파존스 좌담회 마감 — 아내분 참여 여부 미정",
+      "블로그 임시저장 3건 — 하기스 맥스드라이(사진 6장 미첨부·중복 1건) 정리 대기"
     ]
   },
   blog: {
     title: "📝 블로그 · 스레드 팀",
     items: [
-      "블로그(ljp500): 폴레드 카시트 공개 · 신세계 멤버스바 사진 8장 임시저장",
-      "스레드(@jppj1026): 팔로워 5,000명 목표 일 30건 소통 댓글 + 15:00 스하리 루틴",
-      "매일 08:00/20:30 스레드 초안 · 09:00 대형 인스타 8곳 블로그 초안 3건"
+      "블로그(ljp500): 12/1 기준 공개 28편 · 오늘 하기스 맥스드라이 단가 비교 초안 임시저장",
+      "스레드(@jppj1026): 팔로워 64명 · 30일 조회 21,536회 · 반하리 답방 23곳 완료",
+      "매일 12:30 성장형 글 · 15:00 스하리 + 08:30/21:00 소통 15건씩(하루 45건)"
     ]
   },
   shorts: {
-    title: "🎬 릴스 · 쇼츠 팀",
+    title: "🎬 클립 · 릴스 · 웹툰 팀",
     items: [
-      "매일 09:30 · 13:30 · 19:30 쇼핑 쇼츠 제작 가동",
-      "확정 규격: 25초 내외 · 핵심 6~8컷 집중 · 중복 금지 · 공식 영상/움짤 최우선",
-      "보이스: Supertonic M1(1.20x) · 끝음절 끊김 자동 검수 · 4곳 복사용 문구 세트"
+      "네이버 클립(@jpppp10000): 본베베 매트 13.4초 클립 업로드 완료",
+      "매일 19:30 실물 15초 촬영 팩 · #오늘클립챌린지 주 3회(월 최대 24,000원) · 쇼핑 커넥트 태그",
+      "인스타툰·릴스 주 4회(월·수·금·일 18:30) · 9:16 8~10컷 · BGM 없이 내레이션만"
     ]
   },
   exp: {
     title: "🎁 체험단 · 설문 팀",
     items: [
-      "레뷰·디너의여왕·스타일씨·멘토리 총 13건 당첨 발표 대기",
-      "매일 10:30 패널나우 출석체크(누적 62P)",
-      "엠브레인 영유아 어머니 좌담회(12/03 마감) 참여 여부 확인 중"
+      "오늘 4건 신청 완료: 퍼기 분유쉐이커 · 아띠래빗 아기병풍 · 비타민마을 K2+D3 · 멘토리 베이비워터",
+      "레뷰 맥시코시 카시트는 미선정 — 피에르파올리(12/3)·아이배냇(12/4) 발표 대기",
+      "12/2~12/15 당첨 발표 11건 대기"
     ]
   },
   life: {
     title: "💳 혜택 · 가정/육아 팀",
     items: [
-      "오늘(11/30) 신한카드 11월 캐시백 · 현대카드×삼성화재 7,000P 마감",
-      "12/01 LG U+ VVIP 승급 & 온통대전(13%) 12월 충전 알림 대기",
+      "11월 쇼핑 커넥트 첫 판매 1건 — 예상 수익 11,000원 (정산 전)",
+      "LG U+ 12월 VVIP 첫 달 — VVIP콕·출석체크 확인, 온통대전(13%) 12월 충전",
       "하연이 2차 영유아 건강검진 기간 (2026-11-26 ~ 2027-02-25)"
     ]
   },
   lounge: {
     title: "☕ 라운지 · 빠른 참고",
     items: [
-      "구글 시트 「부업·체험단 수익 관리표」 연동됨",
+      "구글 시트 「부업·체험단 수익 관리표」 — 11월 적립 7,539원까지 기록됨 (쇼핑 커넥트 11,000원은 정산 후 추가 예정)",
       "종필 비서실 GitHub Pages 배포 완료 (홈 화면 위젯 아이콘 적용)"
     ]
   }
